@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://5w6xyc4cbptu"]
+
+[ext_resource type="Script" uid="uid://dpg4eeevdueub" path="res://BattleScreen.cs" id="1_3047d"]
+[ext_resource type="Script" uid="uid://i6eoekph13l" path="res://HexField.cs" id="2_duuuk"]
+
+[node name="BattleScreen" type="Control" unique_id=2022124517]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3047d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1650351233]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.0627451, 0.050980393, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=126406923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1295477257]
+layout_mode = 2
+
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=24625860]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QueuePanel" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftColumn" unique_id=166015970]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+
+[node name="QueueRow" type="HBoxContainer" parent="MarginContainer/HBoxContainer/LeftColumn/QueuePanel" unique_id=1227082747]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Battlefield" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftColumn" unique_id=1397105703]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HexField" type="Control" parent="MarginContainer/HBoxContainer/LeftColumn/Battlefield" unique_id=2082791085]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_duuuk")
+
+[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=489133387]
+custom_minimum_size = Vector2(332, 0)
+layout_mode = 2
+
+[node name="StackCard" type="PanelContainer" parent="MarginContainer/HBoxContainer/RightColumn" unique_id=1447349738]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightColumn/StackCard" unique_id=933676370]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/HBoxContainer/RightColumn/StackCard/Info" unique_id=239067520]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/HBoxContainer/RightColumn/StackCard/Info" unique_id=1474270742]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LoyaltyLabel" type="Label" parent="MarginContainer/HBoxContainer/RightColumn/StackCard/Info" unique_id=827052019]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LoyaltyBar" type="ProgressBar" parent="MarginContainer/HBoxContainer/RightColumn/StackCard/Info" unique_id=1022835119]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="PositionsPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer/RightColumn" unique_id=1207233694]
+custom_minimum_size = Vector2(0, 122)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightColumn/PositionsPanel" unique_id=800288526]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/RightColumn/PositionsPanel/VBoxContainer" unique_id=1130374900]
+layout_mode = 2
+text = "Зелья"
+
+[node name="PotionRow" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightColumn/PositionsPanel/VBoxContainer" unique_id=472166825]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LogLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/RightColumn" unique_id=379095725]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+scroll_following = true
+
+[node name="SmallButtons" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightColumn" unique_id=1412280171]
+layout_mode = 2
+
+[node name="WaitButton" type="Button" parent="MarginContainer/HBoxContainer/RightColumn/SmallButtons" unique_id=686803580]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ждать W"
+
+[node name="DefendButton" type="Button" parent="MarginContainer/HBoxContainer/RightColumn/SmallButtons" unique_id=2004834840]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Защита D"
